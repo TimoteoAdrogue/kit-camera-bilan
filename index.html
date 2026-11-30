@@ -1,0 +1,442 @@
+<title>Bilan kit caméra</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+<style>
+/* Layout: one reading column, findings first, then the levers, then per-client economics, then the 5-year projection. */
+:root {
+  --bg: #f6f7f5; --surface: #fdfdfc; --ink: #0d0f0e; --ink-2: #4c524f; --muted: #858a86;
+  --line: #dfe2de; --axis: #bfc3bd; --accent: #1c5cab;
+  --good: #0a7d0a; --warn: #a86a00; --bad: #c13434;
+  --good-bg: #e3f3e1; --warn-bg: #fbefd6; --bad-bg: #fae3e1;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --sans: "Mona Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111312; --surface: #1a1c1b; --ink: #eef0ec; --ink-2: #bfc4bd; --muted: #8a8f8a;
+  --line: #2b2e2c; --axis: #3b3f3c; --accent: #6da7ec;
+  --good: #3cc43c; --warn: #f0b23a; --bad: #ee6a6a;
+  --good-bg: #16301a; --warn-bg: #35290f; --bad-bg: #3a1a1a;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111312; --surface: #1a1c1b; --ink: #eef0ec; --ink-2: #bfc4bd; --muted: #8a8f8a;
+  --line: #2b2e2c; --axis: #3b3f3c; --accent: #6da7ec;
+  --good: #3cc43c; --warn: #f0b23a; --bad: #ee6a6a;
+  --good-bg: #16301a; --warn-bg: #35290f; --bad-bg: #3a1a1a;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; color-scheme: dark }
+
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 940px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 56px; }
+h1, h2 { font-stretch: 75%; line-height: 1.05; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(40px, 8vw, 72px); font-weight: 900; text-transform: uppercase; letter-spacing: .005em; }
+h2 { font-size: 30px; font-weight: 800; }
+h3 { font-size: 16px; font-weight: 700; margin: 0; }
+p { margin: 0; max-width: 66ch; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.lede { font-size: 17px; color: var(--ink-2); }
+.small { font-size: 13px; color: var(--ink-2); }
+section, header { display: grid; gap: 18px; min-width: 0; }
+.num, td, input { font-variant-numeric: tabular-nums; }
+b.v { font-weight: 700; white-space: nowrap; }
+
+/* findings */
+.finds { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.finds li { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 6px 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.finds li > div { display: grid; gap: 4px; min-width: 0; }
+.fix { color: var(--ink-2); }
+.fix::before { content: "→ "; color: var(--accent); font-weight: 700; }
+.pill { justify-self: start; align-self: start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 650;
+  padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.good { background: var(--good-bg); color: var(--good); }
+@media (max-width: 560px) { .finds li { grid-template-columns: minmax(0, 1fr); } }
+
+/* inputs */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px 18px; }
+.field { display: grid; gap: 4px; }
+.field label { font-size: 13px; color: var(--ink-2); }
+.box { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.box input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 600; padding: 8px 10px; outline: none; }
+.box span { padding-right: 10px; font-size: 13px; color: var(--muted); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
+.group { display: grid; gap: 12px; }
+.group + .group { margin-top: 10px; }
+
+/* tables */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+th, td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 12px; font-weight: 600; color: var(--ink-2); letter-spacing: .02em; border-bottom-color: var(--axis); }
+tfoot td { font-weight: 700; border-bottom: 0; }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
+
+/* chart */
+.chart { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 6px 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0 10px 8px; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 7px; vertical-align: 4px; }
+#svg { display: block; width: 100%; height: 320px; touch-action: pan-y; }
+#svg text { font-family: var(--sans); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+#svg .lab { font-size: 12px; font-weight: 650; fill: var(--ink-2); }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgb(0 0 0 / .12); min-width: 170px; display: grid; gap: 2px; }
+.tip div { display: flex; justify-content: space-between; gap: 14px; }
+
+/* summary line */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+.kpi { display: grid; gap: 2px; }
+.kpi strong { font-size: 30px; font-stretch: 75%; font-weight: 800; line-height: 1.1; }
+.note { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.note li { max-width: 72ch; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<main>
+  <header>
+    <span class="eyebrow">Kit caméra + app · prix au 30.11.2026</span>
+    <h1>Bilan kit caméra</h1>
+    <p class="lede">Les prix qu'on a fixés, recalculés avec la TVA, offre par offre, puis projetés sur 5 ans. Toutes les cases sont modifiables : la page se recalcule à chaque changement, rien n'est enregistré.</p>
+  </header>
+
+  <section aria-labelledby="h-changes">
+    <h2 id="h-changes">Ce qu'il faut changer</h2>
+    <ul class="finds">
+      <li><span class="pill bad">✕ À corriger</span><div>
+        <h3>On a oublié la TVA</h3>
+        <p>Les prix affichés aux clients incluent la TVA (<b class="v" data-o="tva">8,1 %</b>). Dès 100'000 CHF de chiffre d'affaires par an, on doit la reverser. Sur 9.90 CHF par mois, il nous reste <b class="v" data-o="netMois">9.16 CHF</b>.</p>
+      </div></li>
+      <li><span class="pill bad">✕ À corriger</span><div>
+        <h3>Mensuel : rentable au mois <span data-o="beMois">13</span>, pas au 11e</h3>
+        <p>Avec la TVA, le client devient rentable après la fin de l'engagement de 12 mois. S'il arrête à ce moment-là, on a perdu <b class="v" data-o="perte12">3 CHF</b> sur lui.</p>
+        <p class="fix">Kit à <b class="v" data-o="kitFix">89 CHF</b>, ou abonnement à <b class="v" data-o="moisFix">10.90 CHF</b> par mois.</p>
+      </div></li>
+      <li><span class="pill bad">✕ À corriger</span><div>
+        <h3>Annuel à 99 CHF : perte la 1re année</h3>
+        <p>Le rabais de l'annuel mange la marge qui devait rembourser le kit. Au bout de 12 mois on est à <b class="v" data-o="perteAn">−21 CHF</b> par client, rentable seulement s'il renouvelle.</p>
+        <p class="fix">Proposer l'annuel seulement à partir de la 2e année, la 1re année reste au mois.</p>
+      </div></li>
+      <li><span class="pill warn">! À décider</span><div>
+        <h3>« À vie » ne l'est pas pour nous</h3>
+        <p>Chaque client à vie nous coûte <b class="v" data-o="cloudAn">36 CHF</b> par an en cloud et IA. À 349 CHF, la vente est couverte pendant <b class="v" data-o="vieAns">4,8 ans</b>, puis le client devient une perte. Les 27 % annoncés supposent environ 3 ans d'utilisation sans TVA. Avec la TVA et <span data-o="dVie">36</span> mois d'utilisation, la marge est de <b class="v" data-o="margeSite">20 %</b>.</p>
+        <p class="fix">349 CHF = kit + 3 ans d'app inclus, puis abonnement. Ou « à vie » sans les fonctions IA.</p>
+      </div></li>
+      <li><span class="pill warn">! À décider</span><div>
+        <h3>En magasin, 399 CHF ne laisse presque rien</h3>
+        <p>Après la TVA et la part du revendeur (<b class="v" data-o="comm">30 %</b>), il nous reste <b class="v" data-o="netMag">258 CHF</b> par kit, et <b class="v" data-o="resMag">0 CHF</b> de résultat après <span data-o="dVie2">36</span> mois. Pour gagner autant qu'en vente directe, il faudrait <b class="v" data-o="prixMag">499 CHF</b>.</p>
+        <p class="fix">En magasin, vendre le kit seul et l'abonnement sur notre site : le revendeur ne touche que le matériel.</p>
+      </div></li>
+      <li><span class="pill good">✓ OK</span><div>
+        <h3>Abonnement payé sur notre site</h3>
+        <p>Apple l'accepte pour une app compagnon d'un service ou d'un matériel, à condition qu'il n'y ait ni bouton d'achat ni lien vers le paiement dans l'app (règles 3.1.3(f) et 3.1.4 de l'App Store). Vérifier la règle équivalente chez Google Play avant le lancement.</p>
+      </div></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-hyp">
+    <h2 id="h-hyp">Hypothèses</h2>
+    <div class="group">
+      <h3>Coûts</h3>
+      <div class="grid">
+        <div class="field"><label for="coutKit">Coût d'un kit (2 caméras, emballage, livraison)</label><div class="box"><input id="coutKit" type="number" min="0" step="1" value="90"><span>CHF</span></div></div>
+        <div class="field"><label for="rd">R&amp;D totale</label><div class="box"><input id="rd" type="number" min="0" step="1000" value="300000"><span>CHF</span></div></div>
+        <div class="field"><label for="kitsAmort">Kits pour amortir la R&amp;D</label><div class="box"><input id="kitsAmort" type="number" min="1" step="100" value="5000"><span>kits</span></div></div>
+        <div class="field"><label for="cloud">Coût par client (cloud, IA, support, frais)</label><div class="box"><input id="cloud" type="number" min="0" step="0.1" value="3"><span>CHF/mois</span></div></div>
+        <div class="field"><label for="comm">Part du revendeur</label><div class="box"><input id="comm" type="number" min="0" max="90" step="1" value="30"><span>%</span></div></div>
+        <div class="field"><label for="tva">Taux de TVA</label><div class="box"><input id="tva" type="number" min="0" step="0.1" value="8.1"><span>%</span></div></div>
+      </div>
+      <label class="check"><input id="ttc" type="checkbox" checked><span>Les prix ci-dessous sont TTC (on reverse la TVA). Décocher si on reste sous 100'000 CHF de chiffre d'affaires par an.</span></label>
+    </div>
+    <div class="group">
+      <h3>Prix</h3>
+      <div class="grid">
+        <div class="field"><label for="kitAbo">Kit avec abonnement</label><div class="box"><input id="kitAbo" type="number" min="0" step="1" value="79"><span>CHF</span></div></div>
+        <div class="field"><label for="mois">Abonnement mensuel</label><div class="box"><input id="mois" type="number" min="0" step="0.1" value="9.9"><span>CHF/mois</span></div></div>
+        <div class="field"><label for="an">Abonnement annuel</label><div class="box"><input id="an" type="number" min="0" step="1" value="99"><span>CHF/an</span></div></div>
+        <div class="field"><label for="vieSite">À vie, sur notre site</label><div class="box"><input id="vieSite" type="number" min="0" step="1" value="349"><span>CHF</span></div></div>
+        <div class="field"><label for="vieMag">À vie, en magasin</label><div class="box"><input id="vieMag" type="number" min="0" step="1" value="399"><span>CHF</span></div></div>
+      </div>
+    </div>
+    <div class="group">
+      <h3>Durée d'utilisation moyenne</h3>
+      <div class="grid">
+        <div class="field"><label for="dAbo">Abonnés (12 mois minimum)</label><div class="box"><input id="dAbo" type="number" min="12" step="1" value="24"><span>mois</span></div></div>
+        <div class="field"><label for="dVie">Clients « à vie »</label><div class="box"><input id="dVie" type="number" min="1" step="1" value="36"><span>mois</span></div></div>
+      </div>
+      <p class="small">Un abonné qui part arrête de nous coûter. Un client « à vie » continue de nous coûter tant qu'il utilise l'app.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-client">
+    <h2 id="h-client">Ce que rapporte un client</h2>
+    <p class="small">Coût complet par kit : <b class="v" data-o="coutComplet">150 CHF</b> (kit + <span data-o="rdKit">60</span> CHF de R&amp;D), comme dans le message. Montants hors TVA, après la part du revendeur.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Offre</th><th>Encaissé à la vente</th><th>Marge par mois</th><th>Rentable</th><th>Résultat sur la durée</th><th>Marge</th></tr></thead>
+      <tbody id="tOffres"></tbody>
+    </table></div>
+    <div class="chart">
+      <div class="legend" id="legend"></div>
+      <svg id="svg" role="img" aria-label="Résultat cumulé par client selon le nombre de mois d'utilisation, pour les quatre offres"></svg>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+    <p class="small">Résultat cumulé d'un client qui garde l'app 5 ans. Les abonnements montent, les offres « à vie » descendent de 3 CHF chaque mois.</p>
+  </section>
+
+  <section aria-labelledby="h-proj">
+    <h2 id="h-proj">Projection sur 5 ans</h2>
+    <p class="small">Les volumes et la répartition sont des exemples (5'000 kits sur 5 ans, comme l'hypothèse R&amp;D). Remplacer par nos chiffres. Les kits déjà vendus sont comptés au mois 1 avec la même répartition.</p>
+    <div class="group">
+      <h3>Ventes</h3>
+      <div class="grid">
+        <div class="field"><label for="deja">Kits déjà vendus</label><div class="box"><input id="deja" type="number" min="0" step="1" value="0"><span>kits</span></div></div>
+        <div class="field"><label for="y1">Année 1</label><div class="box"><input id="y1" type="number" min="0" step="50" value="500"><span>kits</span></div></div>
+        <div class="field"><label for="y2">Année 2</label><div class="box"><input id="y2" type="number" min="0" step="50" value="1000"><span>kits</span></div></div>
+        <div class="field"><label for="y3">Année 3</label><div class="box"><input id="y3" type="number" min="0" step="50" value="1500"><span>kits</span></div></div>
+        <div class="field"><label for="y4">Année 4</label><div class="box"><input id="y4" type="number" min="0" step="50" value="1000"><span>kits</span></div></div>
+        <div class="field"><label for="y5">Année 5</label><div class="box"><input id="y5" type="number" min="0" step="50" value="1000"><span>kits</span></div></div>
+      </div>
+    </div>
+    <div class="group">
+      <h3>Répartition des ventes</h3>
+      <div class="grid">
+        <div class="field"><label for="pMensuel">Mensuel</label><div class="box"><input id="pMensuel" type="number" min="0" step="5" value="45"><span>%</span></div></div>
+        <div class="field"><label for="pAnnuel">Annuel</label><div class="box"><input id="pAnnuel" type="number" min="0" step="5" value="15"><span>%</span></div></div>
+        <div class="field"><label for="pSite">À vie, site</label><div class="box"><input id="pSite" type="number" min="0" step="5" value="30"><span>%</span></div></div>
+        <div class="field"><label for="pMagasin">À vie, magasin</label><div class="box"><input id="pMagasin" type="number" min="0" step="5" value="10"><span>%</span></div></div>
+      </div>
+      <p class="small" id="mixNote"></p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span class="small">R&amp;D remboursée</span><strong id="kPayback">—</strong><span class="small" id="kPaybackSub"></span></div>
+      <div class="kpi"><span class="small">Résultat après 5 ans</span><strong id="kRes">—</strong><span class="small">R&amp;D déduite</span></div>
+      <div class="kpi"><span class="small">Kits pour rembourser la R&amp;D</span><strong id="kSeuil">—</strong><span class="small" id="kSeuilSub"></span></div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Année</th><th>Kits vendus</th><th>Encaissé (HT)</th><th>Matériel</th><th>Cloud, IA, support</th><th>Résultat de l'année</th><th>Cumul après R&amp;D</th></tr></thead>
+      <tbody id="tProj"></tbody>
+      <tfoot id="fProj"></tfoot>
+    </table></div>
+    <p class="small">La R&amp;D est comptée en une fois au départ. Les coûts des clients encore actifs après l'année 5 ne sont pas inclus.</p>
+  </section>
+
+  <section aria-labelledby="h-notes">
+    <h2 id="h-notes">Ce qui manque encore</h2>
+    <div class="group">
+      <h3>Coûts pas encore comptés</h3>
+      <ul class="note">
+        <li><b>Acquisition des clients.</b> Pub, réseaux, salons : c'est souvent le plus gros coût d'un produit matériel. Il faut un montant par kit vendu.</li>
+        <li><b>Frais fixes.</b> Société, comptabilité, assurance RC, hébergement de base, salaires éventuels. Le bilan ne compte que les coûts par client et la R&amp;D.</li>
+        <li><b>Garantie et retours.</b> 2 ans de garantie légale en Suisse. Prévoir une part de caméras remplacées ou renvoyées.</li>
+        <li><b>Frais de paiement.</b> Les 3 CHF par mois incluent les frais sur l'abonnement. Les paiements uniques (79, 349 CHF) paient aussi environ 3 % de frais de carte.</li>
+        <li><b>Taux de change.</b> Si les composants sont payés en dollars, en euros ou en yuans, les 90 CHF par kit bougent avec le change.</li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3>Trésorerie</h3>
+      <ul class="note">
+        <li><b>Le kit est vendu sous son prix de revient.</b> Avec l'abonnement, chaque vente coûte de l'argent au départ et ne rapporte qu'au fil des mois. Plus on vend vite, plus il faut d'avance.</li>
+        <li><b>Stock.</b> Les fournisseurs imposent souvent une quantité minimum, à payer avant de vendre.</li>
+        <li><b>Magasins.</b> Ils paient souvent à 30, 60 ou 90 jours, parfois seulement une fois le kit vendu.</li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3>Hypothèses à vérifier</h3>
+      <ul class="note">
+        <li><b>Durée réelle des abonnements.</b> On suppose 24 mois. C'est le chiffre qui pèse le plus sur la rentabilité, à mesurer dès les premiers clients.</li>
+        <li><b>Coût IA par client.</b> Il dépend du nombre d'images analysées par jour. Les 3 CHF par mois sont à confirmer avec l'usage réel.</li>
+        <li><b>R&amp;D par kit.</b> Les 60 CHF par kit ne tiennent que si on vend 5'000 kits. Avec moins de ventes, la R&amp;D n'est pas remboursée (voir la projection).</li>
+        <li><b>Prix des concurrents.</b> Comparer avec les caméras et les apps anti-gaspillage existantes pour situer 79 CHF + 9.90.</li>
+        <li><b>Kits déjà vendus.</b> À quel prix, et est-ce qu'on garde leur prix de départ pour ces premiers clients.</li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3>Juridique</h3>
+      <ul class="note">
+        <li><b>Conditions générales.</b> Engagement de 12 mois, résiliation, ce qui se passe si un client ne paie plus.</li>
+        <li><b>Vendre les données sur le gaspillage.</b> Les images viennent de chez les gens, ce sont des données personnelles (nLPD). On ne peut vendre que des statistiques agrégées et anonymisées, avec l'accord du client dans les conditions d'utilisation. À prévoir dès le lancement.</li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3>Revenus pas comptés</h3>
+      <ul class="note">
+        <li><b>Caméra supplémentaire.</b> Proposer une caméra en plus aux clients à qui deux ne suffisent pas.</li>
+        <li><b>Données agrégées.</b> Pas incluses dans la projection. À ne compter qu'une fois un premier acheteur trouvé.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script id="model">
+// Pure model: no DOM. Prices are what the customer pays; net() strips VAT when ttc.
+function model(p) {
+  const net = x => p.ttc ? x / (1 + p.tva / 100) : x;
+  const rdKit = p.rd / p.kitsAmort;
+  const offres = [
+    { key: 'mensuel', nom: 'Mensuel', up: net(p.kitAbo), mois: net(p.mois), an: 0, sub: true, part: p.pMensuel },
+    { key: 'annuel', nom: 'Annuel', up: net(p.kitAbo), mois: 0, an: net(p.an), sub: true, part: p.pAnnuel },
+    { key: 'site', nom: 'À vie, site', up: net(p.vieSite), mois: 0, an: 0, sub: false, part: p.pSite },
+    { key: 'magasin', nom: 'À vie, magasin', up: net(p.vieMag) * (1 - p.comm / 100), mois: 0, an: 0, sub: false, part: p.pMagasin },
+  ];
+  const totPart = offres.reduce((s, o) => s + o.part, 0) || 1;
+  // Cumulative result of one client after t months of use, R&D share included (annual paid at months 0, 12, 24…).
+  const cum = (o, t) => o.up - p.coutKit - rdKit + t * (o.mois - p.cloud) + o.an * Math.max(1, Math.ceil(t / 12));
+  for (const o of offres) {
+    o.part /= totPart;
+    o.duree = o.sub ? Math.max(p.dAbo, 12) : p.dVie;
+    o.res = cum(o, o.duree);
+    o.encaisse = o.up + o.duree * o.mois + o.an * Math.ceil(o.duree / 12);
+    o.marge = o.res / o.encaisse;
+    o.contrib = o.res + rdKit; // per-client contribution before R&D
+    o.courbe = Array.from({ length: 61 }, (_, t) => cum(o, t));
+    o.be = o.courbe.findLastIndex(v => v < 0) + 1;   // in profit for good from this month (61 = never)
+    o.finProfit = o.courbe.findIndex(v => v < 0);    // first month in loss
+  }
+  // Monthly simulation over 60 months; R&D spent at month 0.
+  const H = 60, ventes = Array(H).fill(0), m = Array.from({ length: H }, () => ({ kits: 0, ca: 0, hw: 0, cloud: 0 }));
+  p.ventes.forEach((v, y) => { for (let k = 0; k < 12; k++) ventes[y * 12 + k] += v / 12; });
+  ventes[0] += p.deja;
+  for (let a = 0; a < H; a++) for (const o of offres) {
+    const n = ventes[a] * o.part; if (!n) continue;
+    m[a].kits += n; m[a].ca += n * o.up; m[a].hw += n * p.coutKit;
+    for (let k = 0; k < o.duree && a + k < H; k++) {
+      m[a + k].ca += n * (o.mois + (k % 12 === 0 ? o.an : 0));
+      m[a + k].cloud += n * p.cloud;
+    }
+  }
+  let c = -p.rd, payback = -1;
+  m.forEach((x, i) => { c += x.ca - x.hw - x.cloud; if (payback < 0 && c >= 0) payback = i + 1; });
+  const annees = [0, 1, 2, 3, 4].map(y => {
+    const s = m.slice(y * 12, y * 12 + 12).reduce((t, x) => ({ kits: t.kits + x.kits, ca: t.ca + x.ca, hw: t.hw + x.hw, cloud: t.cloud + x.cloud }), { kits: 0, ca: 0, hw: 0, cloud: 0 });
+    s.res = s.ca - s.hw - s.cloud; return s;
+  });
+  let cc = -p.rd; for (const a of annees) a.cumul = (cc += a.res);
+  const contribMoy = offres.reduce((s, o) => s + o.part * o.contrib, 0);
+  return { net, rdKit, offres, annees, payback, contribMoy, seuil: contribMoy > 0 ? p.rd / contribMoy : Infinity };
+}
+</script>
+
+<script>
+const IDS = ['coutKit', 'rd', 'kitsAmort', 'cloud', 'comm', 'tva', 'kitAbo', 'mois', 'an', 'vieSite', 'vieMag', 'dAbo', 'dVie',
+  'deja', 'y1', 'y2', 'y3', 'y4', 'y5', 'pMensuel', 'pAnnuel', 'pSite', 'pMagasin'];
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 0) => Number.isFinite(x) ? x.toLocaleString('de-CH', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
+const chf = (x, d = 0) => fmt(x, d) + ' CHF';
+const sgn = (x, d = 0) => (x < -0.5 * 10 ** -d ? '−' + fmt(-x, d) : fmt(x, d));
+const cls = x => x >= 0 ? 'pos' : 'neg';
+const up9 = x => Math.ceil((x + 1) / 10) * 10 - 1;           // 82.3 → 89
+const up90 = x => Math.ceil(x - 0.9) + 0.9;                   // 10.17 → 10.90
+const COL = ['--s1', '--s2', '--s3', '--s4'];
+
+function read() {
+  const p = {}; for (const id of IDS) p[id] = Math.max(0, parseFloat($(id).value) || 0);
+  p.kitsAmort ||= 1; p.ttc = $('ttc').checked; p.ventes = [p.y1, p.y2, p.y3, p.y4, p.y5];
+  return p;
+}
+const setO = (k, v) => document.querySelectorAll(`[data-o="${k}"]`).forEach(e => e.textContent = v);
+
+function render() {
+  const p = read(), M = model(p), [mo, an, site, mag] = M.offres;
+  const vat = p.ttc ? 1 + p.tva / 100 : 1, cloudMois = mo.mois - p.cloud;
+  // findings
+  setO('tva', fmt(p.tva, 1) + ' %');
+  setO('netMois', chf(mo.mois, 2));
+  setO('beMois', mo.be > 60 ? '60+' : mo.be);
+  setO('perte12', chf(Math.max(0, -mo.courbe[12])));
+  setO('kitFix', chf(up9((p.coutKit + M.rdKit - 12 * cloudMois) * vat)));
+  setO('moisFix', chf(up90((p.cloud + (p.coutKit + M.rdKit - mo.up) / 12) * vat), 2));
+  setO('perteAn', sgn(an.courbe[12]) + ' CHF');
+  setO('cloudAn', chf(p.cloud * 12));
+  setO('vieAns', fmt((site.up - p.coutKit - M.rdKit) / p.cloud / 12, 1) + ' ans');
+  setO('dVie', p.dVie); setO('dVie2', p.dVie);
+  setO('margeSite', fmt(site.marge * 100) + ' %');
+  setO('comm', fmt(p.comm) + ' %');
+  setO('netMag', chf(mag.up));
+  setO('resMag', sgn(mag.res) + ' CHF');
+  setO('prixMag', chf(up9((site.res + p.coutKit + M.rdKit + p.cloud * p.dVie) / (1 - p.comm / 100) * vat)));
+  setO('coutComplet', chf(p.coutKit + M.rdKit)); setO('rdKit', fmt(M.rdKit));
+
+  // per-offer table
+  $('tOffres').innerHTML = M.offres.map((o, i) => {
+    const mensuel = o.mois ? o.mois - p.cloud : o.an ? o.an / 12 - p.cloud : -p.cloud;
+    const rent = o.sub ? (o.be > 60 ? 'après 5 ans' : `au mois ${o.be}` + (o.an ? ', s\'il renouvelle' : '')) : (o.finProfit < 0 ? 'dès la vente' : `dès la vente, perte au mois ${o.finProfit}`);
+    return `<tr><td><span class="dot" style="background:var(${COL[i]})"></span>${o.nom}</td><td>${chf(o.up, 2)}</td>
+      <td class="${cls(mensuel)}">${sgn(mensuel, 2)}</td><td>${rent}</td>
+      <td class="${cls(o.res)}">${sgn(o.res)} CHF <span class="small">(${o.duree} mois)</span></td><td class="${cls(o.marge)}">${sgn(o.marge * 100)} %</td></tr>`;
+  }).join('');
+
+  // projection
+  const mixSum = p.pMensuel + p.pAnnuel + p.pSite + p.pMagasin;
+  $('mixNote').textContent = Math.round(mixSum) === 100 ? '' : `Total ${fmt(mixSum)} % : ramené à 100 % dans le calcul.`;
+  $('tProj').innerHTML = M.annees.map((a, y) => `<tr><td>Année ${y + 1}</td><td>${fmt(a.kits)}</td><td>${chf(a.ca)}</td>
+    <td>${sgn(-a.hw)}</td><td>${sgn(-a.cloud)}</td><td class="${cls(a.res)}">${sgn(a.res)}</td><td class="${cls(a.cumul)}">${sgn(a.cumul)}</td></tr>`).join('');
+  const T = M.annees.reduce((t, a) => ({ kits: t.kits + a.kits, ca: t.ca + a.ca, hw: t.hw + a.hw, cloud: t.cloud + a.cloud, res: t.res + a.res }), { kits: 0, ca: 0, hw: 0, cloud: 0, res: 0 });
+  $('fProj').innerHTML = `<tr><td>5 ans</td><td>${fmt(T.kits)}</td><td>${chf(T.ca)}</td><td>${sgn(-T.hw)}</td><td>${sgn(-T.cloud)}</td>
+    <td class="${cls(T.res)}">${sgn(T.res)}</td><td class="${cls(T.res - p.rd)}">${sgn(T.res - p.rd)}</td></tr>`;
+  $('kPayback').textContent = M.payback < 0 ? 'Pas en 5 ans' : `Mois ${M.payback}`;
+  $('kPayback').className = M.payback < 0 ? 'neg' : '';
+  $('kPaybackSub').textContent = M.payback < 0 ? `il manque ${chf(p.rd - T.res)}` : `année ${Math.ceil(M.payback / 12)}`;
+  $('kRes').textContent = sgn(T.res - p.rd) + ' CHF'; $('kRes').className = cls(T.res - p.rd);
+  $('kSeuil').textContent = Number.isFinite(M.seuil) ? fmt(Math.ceil(M.seuil)) : 'Jamais';
+  $('kSeuilSub').textContent = `${chf(M.contribMoy)} gagnés par client en moyenne, R&D non comprise`;
+
+  chart(M);
+}
+
+let last;
+function chart(M = last) {
+  last = M;
+  const svg = $('svg'), W = svg.clientWidth || 700, H = 320, css = getComputedStyle(document.documentElement);
+  const c = k => css.getPropertyValue(k).trim();
+  const narrow = W < 520, L = 48, R = narrow ? 12 : 112, T = 10, B = 30, iw = W - L - R, ih = H - T - B;
+  const all = M.offres.flatMap(o => o.courbe);
+  const step = niceStep((Math.max(...all, 0) - Math.min(...all, 0)) / 5);
+  const lo = Math.floor(Math.min(...all, 0) / step) * step, hi = Math.ceil(Math.max(...all, 0) / step) * step;
+  const x = t => L + t / 60 * iw, y = v => T + (hi - v) / (hi - lo) * ih;
+  let s = '';
+  for (let v = lo; v <= hi + 1e-9; v += step)
+    s += `<line x1="${L}" x2="${L + iw}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? c('--axis') : c('--line')}" stroke-width="${v === 0 ? 1.5 : 1}"/>
+      <text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${sgn(v)}</text>`;
+  for (let t = 0; t <= 60; t += 12) s += `<text x="${x(t)}" y="${H - 8}" text-anchor="middle">${t === 0 ? 'vente' : t + ' mois'}</text>`;
+  s += `<line x1="${x(12)}" x2="${x(12)}" y1="${T}" y2="${T + ih}" stroke="${c('--muted')}" stroke-dasharray="3 4"/>
+    <text x="${x(12) + 6}" y="${T + 12}" text-anchor="start">fin de l'engagement</text>`;
+  M.offres.forEach((o, i) => {
+    s += `<path d="${o.courbe.map((v, t) => (t ? 'L' : 'M') + x(t).toFixed(1) + ' ' + y(v).toFixed(1)).join('')}" fill="none" stroke="${c(COL[i])}" stroke-width="2" stroke-linejoin="round"/>`;
+  });
+  if (!narrow) { // direct labels at the right end, pushed apart
+    const labs = M.offres.map((o, i) => ({ i, y: y(o.courbe[60]), t: o.nom })).sort((a, b) => a.y - b.y);
+    for (let k = 1; k < labs.length; k++) labs[k].y = Math.max(labs[k].y, labs[k - 1].y + 15);
+    labs.forEach(l => s += `<text class="lab" x="${L + iw + 8}" y="${l.y + 4}">${l.t}</text>`);
+  }
+  s += `<line id="cross" y1="${T}" y2="${T + ih}" stroke="${c('--muted')}" visibility="hidden"/>` +
+    M.offres.map((o, i) => `<circle id="dot${i}" r="4" fill="${c(COL[i])}" stroke="${c('--surface')}" stroke-width="2" visibility="hidden"/>`).join('') +
+    `<rect x="${L}" y="${T}" width="${iw}" height="${ih}" fill="transparent" id="hit"/>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+  $('legend').innerHTML = M.offres.map((o, i) => `<span><i style="background:var(${COL[i]})"></i>${o.nom}</span>`).join('');
+
+  const tip = $('tip'), hide = () => { tip.hidden = true; svg.querySelectorAll('#cross,circle').forEach(e => e.setAttribute('visibility', 'hidden')); };
+  const move = e => {
+    const r = svg.getBoundingClientRect(), t = Math.max(0, Math.min(60, Math.round((e.clientX - r.left - L) / iw * 60)));
+    const cr = $('cross'); cr.setAttribute('x1', x(t)); cr.setAttribute('x2', x(t)); cr.setAttribute('visibility', 'visible');
+    M.offres.forEach((o, i) => { const d = $('dot' + i); d.setAttribute('cx', x(t)); d.setAttribute('cy', y(o.courbe[t])); d.setAttribute('visibility', 'visible'); });
+    tip.innerHTML = `<strong>${t === 0 ? 'À la vente' : 'Après ' + t + ' mois'}</strong>` + M.offres.map((o, i) =>
+      `<div><span><span class="dot" style="background:var(${COL[i]})"></span>${o.nom}</span><b class="${cls(o.courbe[t])}">${sgn(o.courbe[t])} CHF</b></div>`).join('');
+    tip.hidden = false;
+    const left = x(t) + 18 + tip.offsetWidth > W ? x(t) - tip.offsetWidth - 12 : x(t) + 18;
+    tip.style.left = left + 6 + 'px'; tip.style.top = '44px';
+  };
+  const hit = $('hit'); hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move); hit.addEventListener('pointerleave', hide);
+}
+function niceStep(raw) { const p = 10 ** Math.floor(Math.log10(raw || 1)), n = raw / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
+
+document.querySelectorAll('input').forEach(i => i.addEventListener('input', render));
+new ResizeObserver(() => last && chart()).observe($('svg'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => chart());
+new MutationObserver(() => chart()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+render();
+</script>
